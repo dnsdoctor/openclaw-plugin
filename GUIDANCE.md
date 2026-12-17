@@ -118,8 +118,10 @@ error. A domain the token's account does not verifiably own returns the same
    - **`not_registered: true` outranks all of it** — the domain has no DNS records
      (unregistered, or no nameservers), so no check ran and every status is an
      `info` placeholder. Zero failing checks there does **not** mean the domain is
-     healthy. Say it does not resolve (usually a typo), propose no records — there
-     is no zone to publish them in — and don't offer monitoring until it resolves.
+     healthy. Say it does not resolve (usually a typo; with `not_delegated: true` it
+     is registered but not in DNS, so relay the dns check's fact), propose no
+     records — there is no zone to publish them in — and don't offer monitoring
+     until it resolves.
 3. **Explain** what's wrong, why it lets mail be spoofed or land in spam, and what
    the fix achieves.
 4. **Get the DMARC fix** with `build_dmarc_upgrade`. It derives the alignment gate
