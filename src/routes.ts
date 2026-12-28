@@ -73,6 +73,11 @@ export const ROUTES: Record<string, Route> = {
   watch_record_change: { kind: "json", path: "/api/v1/change-watch" },
   check_domain_names: { kind: "json", path: "/api/tools/check-names" },
   join_agent_mailbox_waitlist: { kind: "json", path: "/api/agent-mailbox/waitlist" },
+  // Who sends as one domain, sorted (token, monitoring:read). The two that change something
+  // do so only for an app the owner connected and allowed; an API token is told why not.
+  review_senders: { kind: "query", path: "/api/v1/senders" },
+  mark_senders: { kind: "json", path: "/api/v1/senders/mark" },
+  close_alerts: { kind: "json", path: "/api/v1/alerts/close" },
 };
 
 /** The report path for a domain — the one route whose argument rides the URL. */
